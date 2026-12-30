@@ -1,0 +1,32 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Guardrail that checks draft replies before an agent sees them (adapted from the Bedrock workshop)
+Resources:
+  Guardrail:
+    Type: AWS::Bedrock::Guardrail
+    Properties:
+      Name: !Sub '${AWS::StackName}'
+      Description: Blocks harmful content and personal data in draft replies.
+      BlockedInputMessaging: Blocked by the ticket assistant guardrail.
+      BlockedOutputsMessaging: Blocked by the ticket assistant guardrail.
+      ContentPolicyConfig:
+        FiltersConfig:
+          - {Type: HATE, InputStrength: MEDIUM, OutputStrength: MEDIUM}
+          - {Type: INSULTS, InputStrength: MEDIUM, OutputStrength: MEDIUM}
+          - {Type: SEXUAL, InputStrength: HIGH, OutputStrength: HIGH}
+          - {Type: VIOLENCE, InputStrength: HIGH, OutputStrength: HIGH}
+          - {Type: MISCONDUCT, InputStrength: MEDIUM, OutputStrength: MEDIUM}
+      SensitiveInformationPolicyConfig:
+        PiiEntitiesConfig:
+          - {Type: EMAIL, Action: BLOCK}
+          - {Type: PHONE, Action: BLOCK}
+          - {Type: CREDIT_DEBIT_CARD_NUMBER, Action: BLOCK}
+  GuardrailVersion:
+    Type: AWS::Bedrock::GuardrailVersion
+    Properties:
+      GuardrailIdentifier: !GetAtt Guardrail.GuardrailId
+      Description: Version used by the ticket assistant
+Outputs:
+  GuardrailId:
+    Value: !GetAtt Guardrail.GuardrailId
+  GuardrailVersion:
+    Value: !GetAtt GuardrailVersion.Version

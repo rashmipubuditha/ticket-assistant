@@ -1,0 +1,241 @@
+text,label
+I was charged twice for my monthly plan,billing
+The invoice shows the wrong tax amount,billing
+My refund has not arrived yet,billing
+Please explain this unexpected subscription fee,billing
+My credit card was billed after cancellation,billing
+I need a copy of my payment receipt,billing
+The discount code did not reduce my bill,billing
+I was overcharged for the premium package,billing
+The renewal payment failed but funds were deducted,billing
+Can you correct the amount on my invoice,billing
+I need to change the billing address,billing
+Why was my card charged again today,billing
+The payment went through but the invoice is missing,billing
+Please refund the duplicate transaction,billing
+My subscription price increased without notice,billing
+The bank statement lists two separate charges,billing
+The mobile app crashes when I open the dashboard,technical
+Login fails with an authentication error,technical
+The API returns a 500 status code,technical
+The page freezes when uploading a file,technical
+I cannot reset my password using the email link,technical
+The integration stopped syncing data,technical
+Our dashboard is displaying a blank screen,technical
+The website loads very slowly after the update,technical
+The webhook is sending invalid payloads,technical
+The application keeps logging me out,technical
+Exporting reports causes the browser to hang,technical
+The search feature is not returning any results,technical
+The notification settings are not saving,technical
+I get a timeout error while opening reports,technical
+The service is unavailable on my phone,technical
+The latest release broke the login form,technical
+My package arrived three days late,delivery
+The parcel was delivered to the wrong house,delivery
+Tracking information has not updated for a week,delivery
+My order is still missing after dispatch,delivery
+The courier left my package outside in the rain,delivery
+When will my replacement item be shipped,delivery
+The delivery driver never contacted me,delivery
+My order has not reached the pickup point,delivery
+The shipment was marked delivered but I have nothing,delivery
+I received a damaged box from the courier,delivery
+Please update the shipping address before dispatch,delivery
+The estimated delivery date has passed,delivery
+The tracking number is not recognized,delivery
+My express delivery is delayed,delivery
+The parcel was returned before I could collect it,delivery
+Part of my order did not arrive in the shipment,delivery
+The support agent was rude during our call,service
+Nobody responded to my complaint for two days,service
+Customer service closed my ticket without helping,service
+I had a great interaction with the help desk,service
+The representative gave me incorrect information,service
+I was transferred between multiple support teams,service
+The support team never followed up on my request,service
+I would like to speak with a manager,service
+The agent was polite but could not resolve my concern,service
+It took too long to reach a human representative,service
+My support ticket was ignored,service
+The helpline staff were unprofessional,service
+I want to leave feedback about your customer service,service
+The support response was unhelpful,service
+Nobody answered the phone at the contact center,service
+The representative ended the chat unexpectedly,service
+You took money from my account for a plan I never ordered,billing
+How do I switch from monthly to annual payment,billing
+The VAT number is missing from my receipt,billing
+I cancelled last month and still see a new charge,billing
+Can I pay my invoice in two instalments,billing
+My promo voucher was accepted but the total did not go down,billing
+I would like my money back for the returned shoes,billing
+The late payment fee on my statement is not fair,billing
+Your system declined my card although it has enough balance,billing
+Please send me an invoice addressed to my company,billing
+The amount deducted is higher than the price on the website,billing
+I paid by bank transfer and the balance still shows as due,billing
+Why is there a service fee added to my total,billing
+The refund you sent is less than what I paid,billing
+I was billed in dollars instead of rupees,billing
+My free trial ended early and I was charged,billing
+Please remove my saved card from the account,billing
+The student discount is missing from this month's bill,billing
+I need a breakdown of the charges on my last statement,billing
+The payment page took my money twice,billing
+When will the credit note be applied to my account,billing
+I want to dispute a charge from last Tuesday,billing
+My gift card balance disappeared after one purchase,billing
+Shipping was advertised as free but I paid for it,billing
+Can you extend the due date for my bill,billing
+The invoice lists three licences but we only bought two,billing
+My autopay did not run and now there is a penalty,billing
+I need proof of payment for my employer,billing
+The cashback you promised was never credited,billing
+Please stop the automatic renewal of my membership,billing
+I upgraded my plan and was charged the full price again,billing
+The tax on this bill was calculated twice,billing
+What payment methods do you accept,billing
+My deposit has not been returned,billing
+I got a payment reminder for a bill I already settled,billing
+The quoted price and the final invoice do not match,billing
+You charged a cancellation fee that nobody mentioned,billing
+Can I get last year's invoices for my accounts,billing
+My wallet top up was deducted but not added,billing
+The currency conversion fee is too high,billing
+A refund was approved two weeks ago but nothing is in my bank,billing
+I bought one ticket and the receipt shows four,billing
+Please explain the difference between this bill and the previous one,billing
+My company card was charged for a personal order,billing
+The app closes by itself every time I tap the menu,technical
+I never receive the verification code when signing in,technical
+The video keeps buffering even on fast internet,technical
+My settings go back to default after every restart,technical
+An error message appears when I press the submit button,technical
+The dark mode makes the text impossible to read,technical
+Photos will not upload from my gallery,technical
+Two factor authentication locked me out,technical
+The export button downloads an empty spreadsheet,technical
+The site does not work in Firefox,technical
+Push notifications stopped working after the update,technical
+The chart on the reports page shows the wrong dates,technical
+My device will not connect over Bluetooth,technical
+The software installation stops at ninety percent,technical
+I get a permission denied error when opening shared folders,technical
+The calendar does not sync with my laptop,technical
+Your API rejects my access token,technical
+The keyboard covers the input box on my tablet,technical
+All my saved drafts vanished after I updated the app,technical
+The map on the home screen does not load,technical
+The password reset page says the link has expired,technical
+Sound does not play during video calls,technical
+The form clears everything when I press back,technical
+The system is down and none of our users can log in,technical
+The filter option on the product page does nothing,technical
+Files saved offline do not appear when I reconnect,technical
+The scanner cannot read the barcode with my camera,technical
+I see someone else's language on the screen and cannot change it,technical
+The battery drains quickly when the app is open,technical
+The import tool fails on large files,technical
+Printing from the web version cuts off the page,technical
+The dashboard numbers do not refresh,technical
+The plugin conflicts with the latest version of my browser,technical
+Clicking the link in the menu opens a page not found error,technical
+The app asks me to log in again every five minutes,technical
+Our database connection keeps timing out,technical
+The fingerprint login is not recognised on my new phone,technical
+The screen flickers whenever I scroll,technical
+Autosave is broken and I lost an hour of work,technical
+The chatbot window covers the whole page and will not close,technical
+The update is stuck and the program will not start,technical
+Voice search does not understand anything I say,technical
+The server returns a bad gateway message in the morning,technical
+How do I turn on the backup feature,technical
+Where is my parcel,delivery
+The box was open and one item was missing,delivery
+The driver left the package with a neighbour I do not know,delivery
+My order was sent to my old address,delivery
+Can I change the delivery date to Saturday,delivery
+The courier says nobody was home but I waited all day,delivery
+I received somebody else's order,delivery
+The tracking page has said in transit for ten days,delivery
+Do you ship to Jaffna,delivery
+The glass was broken when I opened the parcel,delivery
+I ordered next day shipping and it is already day four,delivery
+Only half of the items in my order were in the box,delivery
+The package is stuck at customs,delivery
+The courier asked me to come to the depot to collect it,delivery
+My flowers arrived dead because the van was late,delivery
+The parcel was thrown over my gate,delivery
+Can the order be delivered to my office instead,delivery
+The tracking link shows a different city,delivery
+It says out for delivery since yesterday morning,delivery
+The wrong size was shipped to me,delivery
+I need the order before Friday or it is useless,delivery
+No signature was taken and the parcel is gone,delivery
+How long does shipping to Kandy take,delivery
+The delivery slot I chose was ignored,delivery
+The frozen food had melted when the driver came,delivery
+My shipment was split and the second part never came,delivery
+The package arrived wet and the contents are ruined,delivery
+The collection point was closed when I went to get my parcel,delivery
+The courier marked the address as incorrect,delivery
+My order has not been dispatched after a week,delivery
+Please hold my shipment until I return from holiday,delivery
+The furniture was delivered without the screws,delivery
+The driver refused to carry the fridge upstairs,delivery
+I have been waiting for my order since last month,delivery
+The return pickup never happened,delivery
+The parcel locker did not open with my code,delivery
+Is it possible to collect the order from the warehouse,delivery
+My replacement was sent to the wrong branch,delivery
+The van came at night without any warning,delivery
+The label was damaged and the parcel went back to you,delivery
+I want to know which courier is bringing my order,delivery
+The estimated arrival keeps moving to a later day,delivery
+The package was left in the street and got stolen,delivery
+The item arrived but it was badly packed and scratched,delivery
+The person on the phone laughed at my question,service
+I have explained my problem to five different people,service
+Your staff promised a call back that never came,service
+Thank you to the agent who stayed late to help me,service
+I waited forty minutes on hold and then got cut off,service
+The live chat agent copied the same answer again and again,service
+I want to make a formal complaint about an employee,service
+Nobody at the front desk knew the return policy,service
+Your team is slow to answer emails,service
+The advisor was patient and explained everything clearly,service
+The manager refused to talk to me,service
+My case was marked as resolved but nobody contacted me,service
+The staff in your shop ignored me,service
+Two agents told me two different things,service
+I asked for help in Sinhala and nobody could assist,service
+Your opening hours are wrong and the office was closed,service
+The agent hung up on me,service
+I feel that my complaint was not taken seriously,service
+The person I spoke with was kind and professional,service
+There is no way to reach a real person,service
+Please give me the name of the person handling my case,service
+I am still waiting for a reply to my email from Monday,service
+The consultant had no idea about your own products,service
+Your staff kept me waiting although I had an appointment,service
+I was spoken to in a very disrespectful way,service
+Can someone from your team call me back,service
+The help desk keeps sending me automatic replies,service
+Every time I call I have to repeat the whole story,service
+The agent blamed me for the mistake,service
+Your customer care has become worse this year,service
+I would like to praise the woman who helped me yesterday,service
+The support line is always busy,service
+My request was escalated but I have heard nothing,service
+The representative did not listen to what I was saying,service
+How can I give feedback on the help I received,service
+The supervisor promised to investigate and then disappeared,service
+The agent transferred me and the line went dead,service
+I am unhappy with how your team handled my case,service
+Your receptionist was very welcoming,service
+The adviser pressured me to buy something I did not want,service
+Nobody apologised for the bad experience,service
+My ticket has been open for three weeks without an answer,service
+The person in chat left before solving my issue,service
+Your team needs better training,service
