@@ -1,21 +1,74 @@
 # Ticket Assistant
 
-A support agent enters a customer message. The assistant masks personal data, a custom model on
-Amazon SageMaker AI predicts the category (billing, delivery, service or technical), and a foundation
-model on Amazon Bedrock writes a summary and a draft reply. The agent reviews every draft. Nothing is
-sent to a customer automatically.
+Applied AI Deployment Assessment, MSc in Data Science and AI, University of Moratuwa
+**Author:** Rashmi Pubuditha
 
-[Architecture diagram](docs/architecture.md)
+## What this project does
 
-## Setup
+This project helps customer support agents answer tickets faster. For each customer message, it:
 
-You need an AWS account, AWS CLI v2, Docker Desktop, GitHub CLI and `uv`. Run everything in Git Bash.
+1. **Hides personal data**, such as emails, phone numbers and the customer's name.
+2. **Predicts the category** (billing, delivery, service or technical) with a custom model on Amazon SageMaker AI.
+3. **Writes a summary and a draft reply** with Amazon Nova Lite on Amazon Bedrock.
+4. **Checks the draft** for the correct format and for unsafe content.
+5. **Shows the draft to the agent**, who reviews it. Nothing is sent to a customer automatically.
+
+If any step fails, no draft is shown and the agent handles the ticket.
+
+## Where to find everything
+
+| Item | Location |
+|---|---|
+| Architecture diagram | [docs/architecture.md](docs/architecture.md) |
+| Evidence for each marking criterion | [evidence/README.md](evidence/README.md) |
+| ML pipeline | [pipeline.yaml](pipeline.yaml), [scripts/pipeline-definition.py](scripts/pipeline-definition.py) |
+| Rules for accepting a model | [config/gate.json](config/gate.json), [src/gate.py](src/gate.py) |
+| CI/CD workflows | [Tests](.github/workflows/ci.yml), [deployment](.github/workflows/deploy-approved.yml) |
+| Ticket assistant code | [app/](app) |
+| Synthetic test data | [data/complaints.csv](data/complaints.csv) (240 messages, 60 in each category) |
+| Tests | [tests/](tests) |
+| Technical decision note and demo video | Submitted separately, not stored in this repository |
+
+**The AWS resources were deleted after the evidence was collected**, so the endpoint is no longer running.
+The tests below still work without AWS. To run the full project, follow the AWS steps to create the resources again.
+
+## Quick check without AWS
+
+You need Git Bash and [`uv`](https://docs.astral.sh/uv/).
 
 ```bash
 uv venv --python 3.13 .venv
-cp .venv/Scripts/python.exe .venv/Scripts/python3.exe    # Windows only
 source .venv/Scripts/activate                            # Linux/macOS: .venv/bin/activate
 uv pip install -r requirements.txt -r requirements-app.txt
+python -m pytest tests -v
+```
+
+You should see **38 passed**.
+
+| File | What it shows |
+|---|---|
+| `tests/test_gate.py` | A model that fails the evaluation rules is rejected |
+| `tests/test_app.py` | Personal data is hidden, bad output is rejected, and failures are handled safely |
+
+## Rules for accepting a model
+
+A model is registered only if it passes both rules in `config/gate.json`.
+
+| Rule | Minimum | Reason | Version 2 result |
+|---|---:|---|---:|
+| Macro F1 | 0.75 | Treats all four categories equally. Random guessing gives about 0.25 | 0.764 |
+| Recall of every category | 0.60 | A good average can hide one weak category | 0.667 (lowest) |
+
+After that, a person must approve the version before it can be deployed.
+
+## Set up for AWS
+
+You also need an AWS account, AWS CLI v2, Docker Desktop and GitHub CLI. These steps create AWS resources that
+can cost money. First install the project as shown in the quick check above.
+Run everything in Git Bash, in the same terminal.
+
+```bash
+cp .venv/Scripts/python.exe .venv/Scripts/python3.exe    # Windows only
 
 aws login --profile ticket                               # region ap-south-1
 export AWS_PROFILE=ticket AWS_REGION=ap-south-1 WORKSHOP_STACK=ticket-assistant
@@ -26,26 +79,6 @@ mkdir -p "$DOCKER_CONFIG"
 [ -f "$DOCKER_CONFIG/config.json" ] || echo '{"auths":{"none":{}}}' > "$DOCKER_CONFIG/config.json"
 docker buildx create --name ticket-ecr --driver docker-container --use    # once
 ```
-
-## Local tests (no AWS needed)
-
-```bash
-python -m pytest tests -v
-```
-
-| File | Shows |
-|---|---|
-| `tests/test_gate.py` | A model that fails the evaluation criteria is not registered |
-| `tests/test_app.py` | PII masking, output validation, guardrail handling and safe fallbacks |
-
-## Evaluation criteria
-
-`config/gate.json` is the single source for the pipeline and the local check (`python src/gate.py REPORT`).
-
-| Criterion | Minimum | Reason |
-|---|---:|---|
-| Macro F1 | 0.75 | Treats all four categories equally. Random guessing gives about 0.25 |
-| Recall of every category | 0.60 | A good average can hide one team that misses its tickets |
 
 ## Run on AWS
 
@@ -102,7 +135,8 @@ BEDROCK_ENDPOINT_URL=https://localhost:9 \
 
 ## Clean up
 
-Run this after collecting evidence. Delete the endpoint first, because it costs the most.
+Run this when you finish. Delete the endpoint first, because it costs the most.
+**These commands permanently delete the project's AWS resources and the files in its bucket.**
 
 ```bash
 remove() { aws cloudformation delete-stack --stack-name "$1" &&
